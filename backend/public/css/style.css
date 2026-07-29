@@ -1,0 +1,215 @@
+/* ============================================================
+   Design tokens
+   A working counter tool, not a marketing page: high contrast,
+   large tap targets (tablet/phone at a busy counter), fast to read.
+   Palette pulls from bread/crust tones instead of a generic app blue.
+   ============================================================ */
+:root {
+    --crust: #3D2B1F;       /* deep bread-crust brown, primary text/accents */
+    --crumb: #FBF6EE;       /* warm off-white background, like bread crumb */
+    --wheat: #C98A3C;       /* toasted wheat accent, primary action color */
+    --wheat-dark: #A56A26;
+    --oven: #B0472F;        /* warm red for alerts/danger */
+    --sage: #4C7A5E;        /* muted green for success/confirmations */
+    --line: #E4D9C6;        /* soft divider tone */
+    --ink-light: #7A6A57;   /* secondary text */
+
+    --radius: 10px;
+    --font-display: 'Georgia', 'Iowan Old Style', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--crumb);
+    color: var(--crust);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Login screen ---------- */
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 8px 24px rgba(61, 43, 31, 0.08);
+}
+
+.login-card h1 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    margin: 0 0 4px;
+    color: var(--crust);
+}
+
+.login-card p.subtitle {
+    margin: 0 0 28px;
+    color: var(--ink-light);
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--crust);
+}
+
+input[type="text"], input[type="password"], input[type="number"], select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 18px;
+    background: var(--crumb);
+    color: var(--crust);
+}
+
+input:focus, select:focus, button:focus {
+    outline: 3px solid var(--wheat);
+    outline-offset: 1px;
+}
+
+button.primary {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    background: var(--wheat);
+    color: #fff;
+    cursor: pointer;
+}
+button.primary:hover { background: var(--wheat-dark); }
+button.primary:disabled { background: var(--line); cursor: not-allowed; }
+
+.error-banner {
+    background: #FBEAE6;
+    border: 1px solid var(--oven);
+    color: var(--oven);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+/* ---------- POS screen ---------- */
+.pos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: var(--crust);
+    color: #fff;
+}
+.pos-header .brand { font-family: var(--font-display); font-size: 20px; }
+.pos-header .who { font-size: 13px; opacity: 0.85; }
+.pos-header button.logout {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.pos-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 0;
+    height: calc(100vh - 58px);
+}
+@media (max-width: 860px) {
+    .pos-layout { grid-template-columns: 1fr; height: auto; }
+}
+
+.product-panel { padding: 16px; overflow-y: auto; }
+.search-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.search-row input { margin-bottom: 0; flex: 1; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+.product-tile {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.product-tile:hover { border-color: var(--wheat); }
+.product-tile .name { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.product-tile .price { color: var(--wheat-dark); font-size: 13px; }
+
+.cart-panel {
+    background: #fff;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+}
+.cart-items { flex: 1; overflow-y: auto; margin-bottom: 12px; }
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+.cart-row .qty-controls button {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--crumb);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+}
+.cart-row .remove-btn { color: var(--oven); background: none; border: none; cursor: pointer; font-size: 13px; }
+
+.totals-block { border-top: 2px solid var(--crust); padding-top: 12px; }
+.totals-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.totals-row.grand { font-size: 20px; font-weight: 700; margin-top: 8px; }
+
+.payment-methods { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+.payment-methods button {
+    flex: 1; min-width: 70px;
+    padding: 10px 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--crumb);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+.payment-methods button.selected { background: var(--wheat); color: #fff; border-color: var(--wheat); }
+
+.change-display { font-size: 15px; margin-bottom: 10px; color: var(--sage); font-weight: 600; }
+
+.empty-cart { color: var(--ink-light); text-align: center; padding: 40px 10px; font-size: 14px; }
